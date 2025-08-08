@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Card from './shared/Card';
 import { Alert, CrowdData } from '../types';
@@ -52,13 +53,13 @@ const Map: React.FC<MapProps> = ({ crowdData, latestAlert }) => {
             <div
                 className={`absolute rounded-full animate-pulse border-4`}
                 style={{
-                    borderColor: ALERT_LEVELS[latestAlert.level].colorValue,
+                    borderColor: ALERT_LEVELS[latestAlert.level].color.replace('text-', '').replace('-300', ''), // hacky way to get color name
                     top: MAP_ZONES.find(z => z.name.includes(latestAlert!.location))!.top,
                     left: MAP_ZONES.find(z => z.name.includes(latestAlert!.location))!.left,
                     width: `${MAP_ZONES.find(z => z.name.includes(latestAlert!.location))!.size + 20}px`,
                     height: `${MAP_ZONES.find(z => z.name.includes(latestAlert!.location))!.size + 20}px`,
                     transform: 'translate(-10px, -10px)',
-                    boxShadow: `0 0 20px 5px ${ALERT_LEVELS[latestAlert.level].colorValue}`
+                    boxShadow: `0 0 20px 5px ${ALERT_LEVELS[latestAlert.level].color.replace('text-', '').replace('-300', '')}`
                 }}
                 title={`ALERT: ${latestAlert.level} at ${latestAlert.location}`}
             ></div>

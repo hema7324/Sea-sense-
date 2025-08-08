@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Card from './shared/Card';
 import { Alert } from '../types';
@@ -12,9 +13,9 @@ const AlertItem: React.FC<{ alert: Alert }> = ({ alert }) => {
   const config = ALERT_LEVELS[alert.level];
 
   return (
-    <div className={`p-3 rounded-lg border-l-4 ${config.bgColor}`} style={{ borderColor: config.colorValue }}>
+    <div className={`p-3 rounded-lg border-l-4 ${config.bgColor}`} style={{ borderColor: config.color.replace('text-', '').replace('-300', '') }}>
       <div className="flex items-center justify-between mb-1">
-        <div className={`flex items-center font-bold ${config.colorClass}`}>
+        <div className={`flex items-center font-bold ${config.color}`}>
           <span className="mr-2">{config.icon}</span>
           {alert.level} Alert: {alert.location}
         </div>
